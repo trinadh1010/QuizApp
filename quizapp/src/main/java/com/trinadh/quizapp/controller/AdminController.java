@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/** Organization / group owner area. Only an owner (ADMIN or TUTOR) may call this, and only for their own workspace. */
 @RestController
 @RequestMapping("/Admin")
 @PreAuthorize("hasAnyRole('ADMIN','TUTOR')")
@@ -36,7 +35,6 @@ public class AdminController {
         return service.updateOrganization(request);
     }
 
-    /** role = TEACHER or STUDENT (optional filter). */
     @GetMapping("/users")
     public List<UserResponse> users(@RequestParam(required = false) Role role) {
         return service.listUsers(role);
@@ -58,7 +56,6 @@ public class AdminController {
         return service.setUserActive(id, request.active());
     }
 
-    /** Takes a teacher or student out of the organization (their account stays). */
     @DeleteMapping("/users/{id}")
     public java.util.Map<String, String> removeMember(@PathVariable Long id) {
         service.removeMember(id);

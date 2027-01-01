@@ -36,7 +36,6 @@ public class QuizController {
         return quizService.updateQuiz(id, request);
     }
 
-    /** Only students take quizzes. The questions are sent without the correct answers. */
     @GetMapping("/get/{id}")
     @PreAuthorize("hasRole('STUDENT')")
     public ResponseEntity<List<QuestionWrapper>> getQuiz(@PathVariable Integer id) {
@@ -49,7 +48,6 @@ public class QuizController {
         return quizService.calculateResult(id, responses);
     }
 
-    /** Role-specific list: admin = all, teacher = own and own courses, student = available quizzes. */
     @GetMapping("/all")
     @PreAuthorize("hasAnyRole('ADMIN','TUTOR','TEACHER','STUDENT')")
     public List<QuizSummary> getAllQuizzes() {

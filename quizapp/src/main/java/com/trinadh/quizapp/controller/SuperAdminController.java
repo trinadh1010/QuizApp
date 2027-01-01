@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
-/** Platform management. Only the SUPER_ADMIN may call anything in here. */
+
 @RestController
 @RequestMapping("/SuperAdmin")
 @PreAuthorize("hasRole('SUPER_ADMIN')")
@@ -69,7 +69,6 @@ public class SuperAdminController {
         return service.changeStatus(id, "activate", null);
     }
 
-    /** Downloads one verification document. It is always sent as an attachment, never displayed by the browser. */
     @GetMapping("/organizations/{id}/documents/{documentId}")
     public ResponseEntity<Resource> document(@PathVariable Long id, @PathVariable Long documentId) {
         String[] metadata = new String[2];

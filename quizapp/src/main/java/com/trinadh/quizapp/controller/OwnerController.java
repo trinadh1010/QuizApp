@@ -17,10 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
-/**
- * Owner area, part 2: join requests, applicants' profiles and certificates, recruitment.
- * The /Admin/** prefix already allows owners only (ADMIN, TUTOR); recruitment is further limited to ADMIN.
- */
+
 @RestController
 @RequestMapping("/Admin")
 public class OwnerController {
@@ -29,7 +26,7 @@ public class OwnerController {
     @Autowired private TeacherProfileService profiles;
     @Autowired private JobService jobs;
 
-    // ---------- join requests ----------
+
 
     @GetMapping("/requests")
     public List<JoinRequestResponse> list(@RequestParam(required = false) JoinRequestStatus status,
@@ -52,7 +49,6 @@ public class OwnerController {
         return requests.reject(id, body == null ? null : body.reason());
     }
 
-    // ---------- a teacher's profile and certificates ----------
 
     @GetMapping("/teachers/{userId}/profile")
     public ProfileResponse profile(@PathVariable Long userId) {
@@ -66,7 +62,6 @@ public class OwnerController {
         return FileResponses.download(resource, metadata);
     }
 
-    // ---------- recruitment (institution owners only) ----------
 
     @GetMapping("/recruitment")
     @PreAuthorize("hasRole('ADMIN')")

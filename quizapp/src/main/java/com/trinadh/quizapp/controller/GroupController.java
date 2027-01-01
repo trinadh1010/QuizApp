@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/** Private learning groups of a private tutor. */
+
 @RestController
 @RequestMapping("/Groups")
 @PreAuthorize("hasRole('TUTOR')")

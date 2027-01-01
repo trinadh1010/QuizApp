@@ -19,7 +19,6 @@ public class CourseController {
     @Autowired
     private CourseService service;
 
-    /** Each role gets a different list (all / assigned / enrolled). */
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN','TUTOR','TEACHER','STUDENT')")
     public List<CourseResponse> list() {

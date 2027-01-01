@@ -11,10 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-/**
- * Question bank. Students have no access at all. Teachers need the MANAGE_QUESTIONS permission
- * (an organization ADMIN always has it).
- */
+
 @RestController
 @RequestMapping("/Questions")
 @PreAuthorize("hasAuthority('PERM_MANAGE_QUESTIONS')")
@@ -38,7 +35,6 @@ public class QuestionController {
         return questionService.addQuestions(question);
     }
 
-    /** Categories with their question counts (used when creating a quiz). Also needed by quiz creators. */
     @GetMapping("/categories")
     @PreAuthorize("hasAnyAuthority('PERM_MANAGE_QUESTIONS','PERM_CREATE_QUIZ')")
     public List<CategoryCount> getCategories() {

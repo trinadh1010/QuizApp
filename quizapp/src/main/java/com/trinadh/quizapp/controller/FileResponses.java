@@ -8,7 +8,7 @@ import org.springframework.http.ResponseEntity;
 
 import java.nio.charset.StandardCharsets;
 
-/** Sends an uploaded document as a download, never displayed inline by the browser. */
+
 final class FileResponses {
 
     private FileResponses() {

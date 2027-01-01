@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
-/** Teachers and students: join requests, job applications and the job board. */
 @RestController
 @PreAuthorize("hasAnyRole('TEACHER','STUDENT')")
 public class RequestController {

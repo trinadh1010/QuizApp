@@ -8,7 +8,6 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.Map;
 
-/** The notification bell. Every signed-in user sees only their own notifications. */
 @RestController
 @RequestMapping("/Notifications")
 public class NotificationController {

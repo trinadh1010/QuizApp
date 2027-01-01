@@ -13,7 +13,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-/** A teacher's own profile and certificates. */
 @RestController
 @RequestMapping("/Profile")
 @PreAuthorize("hasRole('TEACHER')")

@@ -39,7 +39,6 @@ public class AuthController {
         return ResponseEntity.ok(authService.login(request));
     }
 
-    /** Swaps a refresh token for a new access token (and a new refresh token). */
     @PostMapping("/refresh")
     public ResponseEntity<LoginResponse> refresh(@Valid @RequestBody RefreshRequest request) {
         return ResponseEntity.ok(authService.refresh(request.refreshToken()));
@@ -62,7 +61,6 @@ public class AuthController {
         return ResponseEntity.ok(Map.of("message", "Password changed. Please log in again on your other devices."));
     }
 
-    /** Public: an organization asks to join the platform. The request waits for Super Administrator approval. */
     @PostMapping(value = "/register-organization", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<Map<String, String>> registerOrganization(
             @Valid @ModelAttribute OrganizationRegistrationRequest request) {
@@ -73,27 +71,22 @@ public class AuthController {
                 "status", organization.getStatus().name()));
     }
 
-    /** Switches the active organization / group. Returns new tokens for it. */
     @PostMapping("/switch-workspace")
     public ResponseEntity<LoginResponse> switchWorkspace(@Valid @RequestBody SwitchWorkspaceRequest request) {
         return ResponseEntity.ok(authService.switchWorkspace(request.organizationId(), request.refreshToken()));
     }
-
-    /** Public: a teacher creates an account. Teachers can only join existing organizations, never create one. */
     @PostMapping("/register-teacher")
     public ResponseEntity<Map<String, String>> registerTeacher(@Valid @RequestBody SimpleRegistrationRequest request) {
         selfRegistrationService.register(Role.TEACHER, request);
         return created("Your teacher account is ready. Log in, add your qualifications and send a request to an organization.");
     }
 
-    /** Public: a student creates an account. */
     @PostMapping("/register-student")
     public ResponseEntity<Map<String, String>> registerStudent(@Valid @RequestBody SimpleRegistrationRequest request) {
         selfRegistrationService.register(Role.STUDENT, request);
         return created("Your student account is ready. Log in and join an organization or group with its code.");
     }
 
-    /** Public: a private tutor creates an account together with a first learning group. */
     @PostMapping("/register-tutor")
     public ResponseEntity<Map<String, String>> registerTutor(@Valid @RequestBody SimpleRegistrationRequest request) {
         selfRegistrationService.register(Role.TUTOR, request);
